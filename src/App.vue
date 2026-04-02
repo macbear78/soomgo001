@@ -15,114 +15,33 @@
           <a href="#">정기구독</a>
           <a href="#">이용안내</a>
         </nav>
-        <button class="nav__cta">구독신청</button>
+        <button
+          type="button"
+          class="nav__cta"
+        >
+          회원 전용 혜택 확인하기
+        </button>
       </div>
     </header>
 
-    <!-- ③ 히어로 섹션 -->
-    <section class="hero">
-      <div class="hero__inner">
-        <div class="hero__content">
-          <p class="hero__label">회원 승인제 · 한정 수량</p>
-          <h1 class="hero__title">
-            30년 장인이<br>
-            직접 손질한<br>
-            <em>바다의 신선함</em>
-          </h1>
-          <p class="hero__sub">
-            [바다를 담은 식탁] 사속인 직접 직료 빛으 안 내력 최신함을<br>
-            산지에서 당신의 식탁까지 유통 마진 없이 전달합니다.
-          </p>
-          <button class="hero__btn">지금 구독하기</button>
-        </div>
-        <div class="hero__image-wrap">
-          <div class="hero__image-placeholder">
-            <span>제품 이미지</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- ③ 히어로 슬라이드 (Tailwind) -->
+    <HeroCarousel />
 
-    <!-- ④ 승인 안내 섹션 -->
-    <section class="approve">
-      <div class="approve__inner">
-        <blockquote class="approve__quote">
-          "오직 승인된 회원에게만 허락된 바다의 신선함"
-        </blockquote>
-        <p class="approve__desc">[바다를 담은 식탁] 가입 최칙 승인 및 정기구독 편내</p>
-        <a href="#" class="approve__link">지세혀 보기 →</a>
-      </div>
-    </section>
+    <!-- ④ 이달의 패키지 (Tailwind) -->
+    <MonthlyPackageSection />
 
-    <!-- ⑤ 장인 스토리 섹션 (다크) -->
-    <section class="story">
-      <div class="story__inner">
-        <div class="story__content">
-          <p class="story__tag">오직 손인휘</p>
-          <h2 class="story__title">
-            회원에게만 혀락된<br>바더의 신선함
-          </h2>
-          <p class="story__desc">
-            [바다를 담은 식머] 지메리 직접 잠을 바든 횡기 규탁 편내
-          </p>
-          <a href="#" class="story__link">지세혀 보기</a>
-          <div class="story__quote-box">
-            <p>
-              "30년 수식을 용마른 직북닌0가 없는 가임 쉽들 됩됩토 먹이며 쉽90에,
-              쥐섬들 획닌없어도 직면에서 바다 마음엔 양됩을 시타님있거 지관니는 최각낭
-              냉토대왕 넣은 이서 쉽은 하기 귀감은 쉽겠으 소작운 뭐쟁쪽 뿐알쟁."
-            </p>
-          </div>
-        </div>
-        <div class="story__image-wrap">
-          <div class="story__image-placeholder">
-            <span>장인 사진</span>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- ⑤ 제품 특징 (Tailwind) -->
+    <ProductFeaturesSection />
 
-    <!-- ⑥ 가격 철학 섹션 -->
-    <section class="philosophy">
-      <div class="philosophy__inner">
-        <h2 class="philosophy__title">
-          유통 마진을 뺀 정직한 가격, 직접 가공하거 가능합니다
-        </h2>
-        <p class="philosophy__desc">
-          "30년 수산을 장인의 지부심으로 매임 아침 넥쪽 콜라 손칩합니다.
-          오직 회원빌돔들래핸 최싱의 산도를 악악눈두리는 [바다를 담은 닭은 식탁]입니다."
-        </p>
-      </div>
-    </section>
+    <!-- ⑥ 가격 구조 · 신뢰 섹션 (Tailwind) -->
+    <PricingTrustSection />
 
-    <!-- ⑦ 상품 섹션 -->
-    <section class="products">
-      <div class="products__inner">
-        <div class="products__header">
-          <h2 class="products__title">[회원 전용] 이달의 수산물 7종 세트</h2>
-          <div class="products__item-list">
-            <span
-              v-for="(item, i) in productItems"
-              :key="i"
-              class="products__chip"
-            >{{ item }}</span>
-          </div>
-        </div>
-        <div class="products__card">
-          <div class="products__image-wrap">
-            <div class="products__image-placeholder">
-              <span>제품 박스 이미지</span>
-            </div>
-          </div>
-          <div class="products__info">
-            <p class="products__month">2026년 3월 수산물 7종 세트</p>
-            <a href="#" class="products__cta">바로 구독하기 →</a>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ⑧ 푸터 -->
+
+    <!-- ⑧ 브랜드 스토리 · 신뢰 (Tailwind) -->
+    <BrandTrustSection />
+
+    <!-- ⑨ 푸터 -->
     <footer class="footer">
       <div class="footer__inner">
         <div class="footer__left">
@@ -156,45 +75,40 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
-
-const productItems = ref([
-  '제주 은갈치',
-  '완도 전복',
-  '여수 돌게장',
-  '남해 멍게',
-  '통영 굴',
-  '서해 꽃게',
-  '동해 오징어',
-])
+import HeroCarousel from './components/HeroCarousel.vue'
+import MonthlyPackageSection from './components/MonthlyPackageSection.vue'
+import ProductFeaturesSection from './components/ProductFeaturesSection.vue'
+import PricingTrustSection from './components/PricingTrustSection.vue'
+import BrandTrustSection from './components/BrandTrustSection.vue'
 </script>
 
 <style scoped>
-/* ── 공통 변수 ── */
+/* ── 공통 변수 (밝은 하늘 톤) ── */
 .bada-wrap {
-  --color-main: #2E4442;
-  --color-main-light: #3B5855;
-  --color-main-dark: #1C2E2C;
-  --color-teal: #497C81;
-  --color-accent: #7CD2DB;
-  --color-bg: #F5F2EC;
-  --color-bg-section: #EEEAE2;
-  --color-text: #1A1A1A;
-  --color-text-mid: #5A6A62;
-  --color-white: #FFFFFF;
+  --color-main: #4fc3f7;
+  --color-main-light: #81d4fa;
+  --color-main-dark: #0288d1;
+  --color-teal: #29b6f6;
+  --color-accent: #e3f2fd;
+  --color-bg: #e3f2fd;
+  --color-bg-section: #ffffff;
+  --color-text: #0f172a;
+  --color-text-mid: #475569;
+  --color-white: #ffffff;
+  --color-cta: #ff6a00;
 
   font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
   color: var(--color-text);
-  background: var(--color-white);
+  background: linear-gradient(180deg, #e3f2fd 0%, #ffffff 38%, #f8fafc 100%);
 }
 
 /* ── 상단 공지 바 ── */
 .top-bar {
-  background: var(--color-main);
-  color: var(--color-accent);
+  background: linear-gradient(90deg, #4fc3f7 0%, #29b6f6 100%);
+  color: #ffffff;
   text-align: center;
   font-size: 13px;
-  padding: 8px 16px;
+  padding: 10px 16px;
   letter-spacing: 0.3px;
 }
 .top-bar__icon {
@@ -203,8 +117,9 @@ const productItems = ref([
 
 /* ── 네비게이션 ── */
 .nav {
-  background: var(--color-white);
-  border-bottom: 1px solid #E8E2D9;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(79, 195, 247, 0.2);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -221,7 +136,7 @@ const productItems = ref([
 .nav__logo {
   font-size: 18px;
   font-weight: 700;
-  color: var(--color-main);
+  color: #0f172a;
   letter-spacing: -0.3px;
   white-space: nowrap;
 }
@@ -232,107 +147,47 @@ const productItems = ref([
 }
 .nav__links a {
   font-size: 14px;
-  color: #3A3A3A;
+  color: #475569;
   text-decoration: none;
   transition: color 0.2s;
 }
 .nav__links a:hover {
-  color: var(--color-main);
+  color: #0288d1;
 }
 .nav__cta {
-  background: var(--color-main);
+  background: var(--color-cta);
   color: var(--color-white);
   border: none;
-  border-radius: 4px;
-  padding: 10px 22px;
-  font-size: 14px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 11px;
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
-  transition: background 0.2s;
-  white-space: nowrap;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s, filter 0.2s;
+  max-width: min(52vw, 200px);
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(255, 106, 0, 0.35);
+}
+@media (min-width: 640px) {
+  .nav__cta {
+    padding: 10px 18px;
+    font-size: 13px;
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 900px) {
+  .nav__cta {
+    padding: 10px 22px;
+    font-size: 14px;
+  }
 }
 .nav__cta:hover {
-  background: var(--color-main-light);
-}
-
-/* ── 히어로 ── */
-.hero {
-  background: var(--color-bg);
-  min-height: 480px;
-  display: flex;
-  align-items: center;
-}
-.hero__inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 60px 40px;
-  display: flex;
-  align-items: center;
-  gap: 60px;
-  width: 100%;
-}
-.hero__content {
-  flex: 1;
-}
-.hero__label {
-  display: inline-block;
-  background: rgba(46, 68, 66, 0.12);
-  color: var(--color-main);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 20px;
-  margin-bottom: 18px;
-  letter-spacing: 0.5px;
-}
-.hero__title {
-  font-size: 42px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--color-main-dark);
-  letter-spacing: -0.8px;
-  margin-bottom: 16px;
-}
-.hero__title em {
-  color: var(--color-teal);
-  font-style: normal;
-}
-.hero__sub {
-  font-size: 14px;
-  color: var(--color-text-mid);
-  line-height: 1.8;
-  margin-bottom: 28px;
-}
-.hero__btn {
-  background: var(--color-main);
-  color: var(--color-white);
-  border: none;
-  border-radius: 4px;
-  padding: 14px 28px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.hero__btn:hover {
-  background: var(--color-main-light);
-}
-.hero__image-wrap {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-}
-.hero__image-placeholder {
-  width: 100%;
-  max-width: 460px;
-  aspect-ratio: 4/3;
-  background: #D5EDE8;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-mid);
-  font-size: 13px;
+  background: #ff8533;
+  transform: scale(1.05);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 20px rgba(255, 106, 0, 0.4);
 }
 
 /* ── 승인 안내 ── */
@@ -545,8 +400,9 @@ const productItems = ref([
 
 /* ── 푸터 ── */
 .footer {
-  background: var(--color-main-dark);
-  padding: 48px 40px 0;
+  background: linear-gradient(180deg, #f0f9ff 0%, #e3f2fd 50%, #ffffff 100%);
+  padding: 56px 40px 0;
+  border-top: 1px solid rgba(79, 195, 247, 0.25);
 }
 .footer__inner {
   max-width: 1100px;
@@ -556,7 +412,7 @@ const productItems = ref([
   align-items: flex-start;
   gap: 40px;
   padding-bottom: 40px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 .footer__logo-wrap {
   display: flex;
@@ -568,7 +424,7 @@ const productItems = ref([
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--color-teal);
+  background: linear-gradient(135deg, #4fc3f7 0%, #29b6f6 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -579,12 +435,12 @@ const productItems = ref([
 .footer__brand {
   font-size: 16px;
   font-weight: 700;
-  color: var(--color-white);
+  color: #0f172a;
 }
 .footer__owner,
 .footer__contact {
   font-size: 12px;
-  color: rgba(255,255,255,0.45);
+  color: #64748b;
   margin-top: 4px;
 }
 .footer__links {
@@ -594,15 +450,15 @@ const productItems = ref([
 }
 .footer__links a {
   font-size: 12px;
-  color: rgba(255,255,255,0.6);
+  color: #475569;
   text-decoration: none;
 }
 .footer__links a:hover {
-  color: var(--color-white);
+  color: #0288d1;
 }
 .footer__biz p {
   font-size: 11px;
-  color: rgba(255,255,255,0.35);
+  color: #94a3b8;
   line-height: 1.8;
 }
 .footer__copy {
@@ -610,7 +466,7 @@ const productItems = ref([
   margin: 0 auto;
   padding: 16px 0;
   font-size: 11px;
-  color: rgba(255,255,255,0.25);
+  color: #94a3b8;
   text-align: center;
 }
 
@@ -622,14 +478,6 @@ const productItems = ref([
   }
   .nav__links {
     display: none;
-  }
-  .hero__inner {
-    flex-direction: column;
-    padding: 40px 20px;
-    gap: 36px;
-  }
-  .hero__title {
-    font-size: 30px;
   }
   .story__inner {
     flex-direction: column;
